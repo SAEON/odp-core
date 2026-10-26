@@ -1,7 +1,12 @@
 from enum import Enum
 
 
-class SurveyType(str, Enum):
+class _StrEnum(str, Enum):
+    def __str__(self) -> str:
+        return str(self.value)
+
+
+class SurveyType(_StrEnum):
     """Survey Types."""
     HYDRO = 'hydro'
     CURRENTS = 'currents'
@@ -13,7 +18,7 @@ class SurveyType(str, Enum):
     UNKNOWN = 'unknown'
 
 
-class DataType(str, Enum):
+class DataType(_StrEnum):
     """Data Types."""
     WATER = 'water'
     WATERCHEMISTRY = 'water_chemistry'
@@ -28,7 +33,7 @@ class DataType(str, Enum):
     CURRENTS = 'currents'
 
 
-class SADCOScope(str, Enum):
+class SADCOScope(_StrEnum):
     """Auth Scopes."""
     SURVEYS_READ = 'sadco.surveys:read'
     HYDRO_READ = 'sadco.hydro:read'
@@ -49,7 +54,7 @@ class SADCOScope(str, Enum):
     DOWNLOAD_ADMIN = 'sadco.download:admin'
 
 
-class SADCORole(str, Enum):
+class SADCORole(_StrEnum):
     """User Roles"""
     SADCO_USER = 'SADCO.User'
     SADCO_ADMIN = 'SADCO.Admin'

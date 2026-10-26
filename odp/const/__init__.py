@@ -1,5 +1,11 @@
 from enum import Enum
 
+
+class _StrEnum(str, Enum):
+    def __str__(self) -> str:
+        return str(self.value)
+
+
 # SAEON's DOI prefix
 DOI_PREFIX = 10.15493
 
@@ -15,7 +21,7 @@ SID_REGEX = r'^[-._;()/:a-zA-Z0-9]+$'
 SAEON_EMAIL_DOMAINS = ['saeon.ac.za', 'saeon.nrf.ac.za']
 
 
-class ODPScope(str, Enum):
+class ODPScope(_StrEnum):
     CATALOG_READ = 'odp.catalog:read'
     CATALOG_SEARCH = 'odp.catalog:search'
     CLIENT_ADMIN = 'odp.client:admin'
@@ -58,13 +64,13 @@ class ODPScope(str, Enum):
     VOCABULARY_READ = 'odp.vocabulary:read'
 
 
-class ODPSystemRole(str, Enum):
+class ODPSystemRole(_StrEnum):
     ODP_ADMIN = 'ODP.Admin'
     SAEON_STAFF = 'SAEON.Staff'
     DEFAULT = 'Default'
 
 
-class ODPCollectionTag(str, Enum):
+class ODPCollectionTag(_StrEnum):
     PUBLISHED = 'Collection.Published'
     FROZEN = 'Collection.Frozen'
     INFRASTRUCTURE = 'Collection.Infrastructure'
@@ -73,7 +79,7 @@ class ODPCollectionTag(str, Enum):
     HARVESTED = 'Collection.Harvested'
 
 
-class ODPRecordTag(str, Enum):
+class ODPRecordTag(_StrEnum):
     QC = 'Record.QC'
     EMBARGO = 'Record.Embargo'
     MIGRATED = 'Record.Migrated'
@@ -83,7 +89,7 @@ class ODPRecordTag(str, Enum):
     SDG = 'Record.SDG'
 
 
-class ODPMetadataSchema(str, Enum):
+class ODPMetadataSchema(_StrEnum):
     SAEON_DATACITE4 = 'SAEON.DataCite4'
     SAEON_ISO19115 = 'SAEON.ISO19115'
     SAEON_DATA_SUBMISSION = 'SAEON.DataSubmission'
@@ -93,7 +99,7 @@ class ODPMetadataSchema(str, Enum):
     SAEON_EML = 'SAEON.EML'
 
 
-class ODPTagSchema(str, Enum):
+class ODPTagSchema(_StrEnum):
     GENERIC = 'Tag.Generic'
     KEYWORD = 'Tag.Keyword'
     COLLECTION_INFRASTRUCTURE = 'Tag.Collection.Infrastructure'
@@ -103,19 +109,19 @@ class ODPTagSchema(str, Enum):
     RECORD_MIGRATED = 'Tag.Record.Migrated'
 
 
-class ODPCatalog(str, Enum):
+class ODPCatalog(_StrEnum):
     SAEON = 'SAEON'
     DATACITE = 'DataCite'
     MIMS = 'MIMS'
 
 
-class ODPVocabulary(str, Enum):
+class ODPVocabulary(_StrEnum):
     INFRASTRUCTURE = 'Infrastructure'
     PROJECT = 'Project'
     SDG = 'SDG'
 
 
-class ODPVocabularySchema(str, Enum):
+class ODPVocabularySchema(_StrEnum):
     INFRASTRUCTURE = 'Vocabulary.Infrastructure'
     PROJECT = 'Vocabulary.Project'
     SDG = 'Vocabulary.SDG'

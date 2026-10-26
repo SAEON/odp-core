@@ -1,7 +1,12 @@
 from enum import Enum
 
 
-class GrantType(str, Enum):
+class _StrEnum(str, Enum):
+    def __str__(self) -> str:
+        return str(self.value)
+
+
+class GrantType(_StrEnum):
     """Grant types supported by Hydra. 'implicit' is
     excluded here, as it is insecure."""
     AUTHORIZATION_CODE = 'authorization_code'
@@ -9,7 +14,7 @@ class GrantType(str, Enum):
     REFRESH_TOKEN = 'refresh_token'
 
 
-class ResponseType(str, Enum):
+class ResponseType(_StrEnum):
     """Response types supported by Hydra."""
     CODE = 'code'
     CODE_IDTOKEN = 'code id_token'
@@ -19,14 +24,14 @@ class ResponseType(str, Enum):
     TOKEN_IDTOKEN_CODE = 'token id_token code'
 
 
-class HydraScope(str, Enum):
+class HydraScope(_StrEnum):
     """Standard scopes implemented by Hydra. 'offline' is
     excluded here, as it is just an alias for 'offline_access'."""
     OPENID = 'openid'
     OFFLINE_ACCESS = 'offline_access'
 
 
-class StandardScope(str, Enum):
+class StandardScope(_StrEnum):
     OPENID = 'openid'
     OFFLINE = 'offline'
     OFFLINE_ACCESS = 'offline_access'
@@ -36,6 +41,6 @@ class StandardScope(str, Enum):
     PHONE = 'phone'
 
 
-class TokenEndpointAuthMethod(str, Enum):
+class TokenEndpointAuthMethod(_StrEnum):
     CLIENT_SECRET_BASIC = 'client_secret_basic'
     CLIENT_SECRET_POST = 'client_secret_post'

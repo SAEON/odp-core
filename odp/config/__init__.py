@@ -1,3 +1,4 @@
+from odp.config.auth import AuthConfig
 from odp.config.base import BaseConfig
 from odp.config.datacite import DataciteConfig
 from odp.config.google import GoogleConfig
@@ -13,6 +14,7 @@ class Config(BaseConfig):
 
     _subconfig = {
         'ODP': ODPConfig,
+        'AUTH': AuthConfig,
         'HYDRA': HydraConfig,
         'DATACITE': DataciteConfig,
         'REDIS': RedisConfig,
