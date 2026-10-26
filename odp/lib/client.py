@@ -17,13 +17,14 @@ class ODPBaseClient:
     def __init__(
             self,
             api_url: str,
-            hydra_url: str,
+            auth_url: str,
             client_id: str,
             client_secret: str,
             scope: list[str],
     ) -> None:
         self.api_url = api_url
-        self.hydra_url = hydra_url
+        self.auth_url = auth_url.rstrip('/')
+        self.hydra_url = self.auth_url  # backward-compatible alias
         self.client_id = client_id
         self.client_secret = client_secret
         self.scope = scope
@@ -122,23 +123,28 @@ class ODPClient(ODPBaseClient):
     def __init__(
             self,
             api_url: str,
-            hydra_url: str,
+            auth_url: str,
             client_id: str,
             client_secret: str,
             scope: list[str],
     ):
-        super().__init__(api_url, hydra_url, client_id, client_secret, scope)
+        super().__init__(api_url, auth_url, client_id, client_secret, scope)
         self._token = None
 
     @property
     def token(self) -> dict:
         if self._token is None:
+            token_url = (
+                f'{self.auth_url}/protocol/openid-connect/token'
+                if '/realms/' in self.auth_url
+                else f'{self.auth_url}/oauth2/token'
+            )
             self._token = OAuth2Session(
                 client_id=self.client_id,
                 client_secret=self.client_secret,
                 scope=' '.join(self.scope),
             ).fetch_token(
-                url=f'{self.hydra_url}/oauth2/token',
+                url=token_url,
                 grant_type='client_credentials',
                 timeout=10.0,
             )
@@ -168,7 +174,7 @@ class ODPClient(ODPBaseClient):
                 headers=headers,
                 stream=stream,
             )
-            if response.status_code == 403:
+            if response.status_code in (401, 403):
                 # the token has probably expired; fetch a new one and try once more
                 self._token = None
             else:

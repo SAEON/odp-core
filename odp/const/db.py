@@ -2,6 +2,9 @@ from enum import Enum
 
 
 class DBEnum(str, Enum):
+    def __str__(self) -> str:
+        return str(self.value)
+
     def __repr__(self):
         return repr(self.value)
 
