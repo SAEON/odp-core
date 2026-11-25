@@ -35,3 +35,4 @@ from .download import (DownloadAuditCreateModel, DownloadAuditModel,
                        MetadataBundleRequest, MetadataBundleResponse, UserData)
 from .pdf import MetadataFormatRequest, PDFGenerationErrorResponse, PDFGenerationRequest
 from .submission import SubmissionModelIn, SubmissionListItemModel
+from .upload_job import UploadJobModel, UploadJobModelIn
