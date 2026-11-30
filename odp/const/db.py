@@ -52,3 +52,15 @@ class SubmissionStatus(DBEnum):
     in_progress = 'in_progress'
     submitted = 'submitted'
     accepted = 'accepted'
+
+
+class UploadJobStatus(DBEnum):
+    pending = 'pending'
+    syncing = 'syncing'
+    uploaded = 'uploaded'
+    failed = 'failed'
+
+
+class UploadTargetRepo(DBEnum):
+    SAEON_REPO = 'SAEON_REPO'
+    MIMS_REPO = 'MIMS_REPO'
