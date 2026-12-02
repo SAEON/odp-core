@@ -62,6 +62,7 @@ class ODPWebConfig(BaseConfig, AppConfigMixin):
         env_prefix = 'ODP_WEB_'
 
     THREDDS_URL: AnyHttpUrl  # proxy URL for the THREDDS server
+    PUBLIC_API_URL: Optional[AnyHttpUrl] = None  # browser-facing ODP API URL
 
 
 class ODPIdentityConfig(BaseConfig):
