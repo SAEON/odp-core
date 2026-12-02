@@ -34,4 +34,13 @@ from .download import (DownloadAuditCreateModel, DownloadAuditModel,
                        DownloadAuditResponse, DownloadStatsModel, MetadataBundleRecord,
                        MetadataBundleRequest, MetadataBundleResponse, UserData)
 from .pdf import MetadataFormatRequest, PDFGenerationErrorResponse, PDFGenerationRequest
-from .submission import SubmissionModelIn, SubmissionListItemModel
+from .submission import (
+    ChunkedUploadChunkOut,
+    ChunkedUploadCompleteIn,
+    ChunkedUploadCompleteOut,
+    ChunkedUploadInitIn,
+    ChunkedUploadInitOut,
+    SubmissionListItemModel,
+    SubmissionModelIn,
+)
+from .upload_job import UploadJobModel, UploadJobModelIn

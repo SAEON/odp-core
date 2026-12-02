@@ -18,3 +18,35 @@ class SubmissionListItemModel(BaseModel):
     id: int
     title: str
     status: SubmissionStatus
+
+
+class ChunkedUploadInitIn(BaseModel):
+    fileName: str
+    fileSize: int
+    chunkSize: int
+    totalChunks: int
+
+
+class ChunkedUploadInitOut(BaseModel):
+    uploadId: str
+    chunkSize: int
+    totalChunks: int
+    uploadUrl: Optional[str] = None
+
+
+class ChunkedUploadChunkOut(BaseModel):
+    success: bool
+    chunkIndex: int
+
+
+class ChunkedUploadCompleteIn(BaseModel):
+    uploadId: str
+    fileName: str
+    fileSize: int
+    totalChunks: int
+
+
+class ChunkedUploadCompleteOut(BaseModel):
+    success: bool
+    fileName: str
+    fileSize: int

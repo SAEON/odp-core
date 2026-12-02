@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import Literal
+from typing import Literal, Optional
 
 from pydantic import AnyHttpUrl, constr
 
@@ -38,6 +38,18 @@ class ODPAPIConfig(BaseConfig):
 
     # JSON-encoded list of allowed CORS origins; `["*"]` to allow any origin
     ALLOW_ORIGINS: list[Literal['*'] | AnyHttpUrl] = []
+
+    # Directory for staging incoming dataset upload chunks
+    UPLOAD_STAGING_DIR: str = 'temp_uploads/staging'
+
+    # Directory for assembled dataset files shared with the external queue worker
+    DATASET_STORAGE_DIR: str = 'temp_uploads/datasets'
+
+    # TTL in seconds for Redis chunked upload sessions (default: 24 hours)
+    UPLOAD_SESSION_TTL: int = 86400
+
+    # Base URL for the external dataset upload queuing system API
+    QUEUE_API_URL: Optional[AnyHttpUrl] = None
 
 
 class ODPAdminConfig(BaseConfig, AppConfigMixin):

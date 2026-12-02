@@ -50,6 +50,9 @@ class ODPBaseClient:
     def put_files(self, path: str, files: dict, **params: Any) -> Any:
         return self.request('PUT', path, files=files, **params)
 
+    def put_bytes(self, path: str, content: bytes, headers: dict = None, **params: Any) -> Any:
+        return self.request('PUT', path, raw_data=content, extra_headers=headers, **params)
+
     def delete(self, path: str, **params: Any) -> Any:
         return self.request('DELETE', path, **params)
 
@@ -59,7 +62,9 @@ class ODPBaseClient:
             path: str,
             *,
             data: dict = None,
+            raw_data: bytes = None,
             files: dict = None,
+            extra_headers: dict = None,
             return_bytes: bool = False,
             stream: bool = False,
             **params: Any,
@@ -68,8 +73,12 @@ class ODPBaseClient:
         headers = {}
         if data is not None:
             headers |= {'Content-Type': 'application/json'}
+        elif raw_data is not None:
+            headers |= {'Content-Type': 'application/octet-stream'}
         if not return_bytes and not stream:
             headers |= {'Accept': 'application/json'}
+        if extra_headers:
+            headers |= extra_headers
 
         try:
             r = self._send_request(
@@ -79,7 +88,8 @@ class ODPBaseClient:
                 files,
                 params,
                 headers,
-                stream=stream
+                stream=stream,
+                raw_data=raw_data,
             )
             r.raise_for_status()
 
@@ -112,6 +122,7 @@ class ODPBaseClient:
             params: dict,
             headers: dict,
             stream: bool = False,
+            raw_data: bytes | None = None,
     ) -> requests.Response:
         raise NotImplementedError
 
@@ -154,6 +165,7 @@ class ODPClient(ODPBaseClient):
             params: dict,
             headers: dict,
             stream: bool = False,
+            raw_data: bytes | None = None,
     ) -> requests.Response:
         for _ in range(2):
             headers |= {
@@ -163,6 +175,7 @@ class ODPClient(ODPBaseClient):
                 method=method,
                 url=url,
                 json=data,
+                data=raw_data,
                 files=files,
                 params=params,
                 headers=headers,
