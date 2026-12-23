@@ -92,6 +92,7 @@ class ODPConfig(BaseConfig):
     ENV: ServerEnv  # deployment environment
     LOG: LogLevel = 'info'  # logging detail level
     API_URL: AnyHttpUrl = None  # ODP API URL
+    PUBLIC_API_URL: Optional[AnyHttpUrl] = None  # browser-facing ODP API URL
     ADMIN_URL: AnyHttpUrl = None  # ODP Admin URL
 
     _subconfig = {
