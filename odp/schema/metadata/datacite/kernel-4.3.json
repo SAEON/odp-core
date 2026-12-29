@@ -142,19 +142,37 @@
                 },
                 "additionalProperties": false,
                 "required": ["relatedIdentifier", "relatedIdentifierType", "relationType"],
-                "if": {
-                    "properties": {
-                        "relationType": {"enum": ["HasMetadata", "IsMetadataFor"]}
+                "allOf": [
+                    {
+                        "if": {
+                            "properties": {
+                                "relationType": {"enum": ["HasMetadata", "IsMetadataFor"]}
+                            }
+                        },
+                        "else": {
+                            "$comment": "these properties may only be used with relation types HasMetadata/IsMetadataFor",
+                            "properties": {
+                                "relatedMetadataScheme": false,
+                                "schemeURI": false,
+                                "schemeType": false
+                            }
+                        }
+                    },
+                    {
+                        "if": {
+                            "properties": {
+                                "relatedIdentifierType": {"const": "DOI"}
+                            }
+                        },
+                        "then": {
+                            "properties": {
+                                "relatedIdentifier": {
+                                    "pattern": "^(https?://doi\\.org/)?10\\.\\d{4,}(\\.\\d+)*/[-._;()/:a-zA-Z0-9]+$"
+                                }
+                            }
+                        }
                     }
-                },
-                "else": {
-                    "$comment": "these properties may only be used with relation types HasMetadata/IsMetadataFor",
-                    "properties": {
-                        "relatedMetadataScheme": false,
-                        "schemeURI": false,
-                        "schemeType": false
-                    }
-                }
+                ]
             },
             "uniqueItems": true
         },
